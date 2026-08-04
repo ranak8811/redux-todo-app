@@ -11,13 +11,29 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Select, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  PRIORITY_LABEL,
+  STATUS_LABEL,
+  TASK_PRIORITIES,
+  TASK_STATUS,
+} from "@/redux/features/tasks";
+import { useAppDispatch } from "@/redux/hook";
+import { addTask } from "@/redux/features/tasks/tasks.slice";
 
 export function TaskFormDialog({ open, mode, onClose }) {
   const { register, handleSubmit, control } = useForm();
+  const dispatch = useAppDispatch();
 
   const onSubmit = (values) => {
     console.log(values);
+    dispatch(addTask(values));
     onClose();
   };
 
@@ -77,6 +93,14 @@ export function TaskFormDialog({ open, mode, onClose }) {
                     <SelectTrigger>
                       <SelectValue placeholder="Select status" />
                     </SelectTrigger>
+
+                    <SelectContent>
+                      {TASK_STATUS.map((status) => (
+                        <SelectItem key={status} value={status}>
+                          {STATUS_LABEL[status]}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
                   </Select>
                 )}
               />
@@ -92,6 +116,14 @@ export function TaskFormDialog({ open, mode, onClose }) {
                     <SelectTrigger>
                       <SelectValue placeholder="Select priority" />
                     </SelectTrigger>
+
+                    <SelectContent>
+                      {TASK_PRIORITIES.map((task) => (
+                        <SelectItem key={task} value={task}>
+                          {PRIORITY_LABEL[task]}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
                   </Select>
                 )}
               />

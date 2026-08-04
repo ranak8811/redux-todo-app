@@ -1,23 +1,32 @@
 import { createSlice } from "@reduxjs/toolkit";
+import type { TInitialState } from "./tasks.type";
 
-interface initialState {
-  name: string;
-  description: string;
-  priority: string;
-  status: string;
-}
+// interface initialState {
+//   title: string;
+//   description: string;
+//   priority: string;
+//   status: string;
+// }
 
-const initialState: initialState = {
-  name: "",
-  description: "",
-  priority: "medium",
-  status: "pending",
-};
+// const initialState: initialState = {
+//   title: "",
+//   description: "",
+//   priority: "medium",
+//   status: "pending",
+// };
+
+const initialState: TInitialState = [];
 
 const tasksSlice = createSlice({
   name: "tasks",
   initialState: initialState,
-  reducers: {},
+  reducers: {
+    addTask: (state, action) => {
+      state.push(action.payload);
+    },
+  },
 });
+
+export const { addTask } = tasksSlice.actions;
 
 export default tasksSlice.reducer;
